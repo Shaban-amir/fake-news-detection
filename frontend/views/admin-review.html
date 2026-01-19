@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Review - Fake News Detection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <header>
+      <h1>Admin Review Dashboard</h1>
+      <div class="user-info" id="user-info"></div>
+    </header>
+    
+    <div class="stats-container" id="stats-container">
+      <div class="stats-card">
+        <h3>Pending Reviews</h3>
+        <div class="stat-value" id="pending-count">Loading...</div>
+      </div>
+      
+      <div class="stats-card">
+        <h3>Model Accuracy</h3>
+        <div class="stat-value" id="model-accuracy">Loading...</div>
+      </div>
+      
+      <div class="stats-card">
+        <h3>Active Learning</h3>
+        <div class="stat-value" id="active-learning-count">Loading...</div>
+      </div>
+    </div>
+    
+    <!-- Updated Model Status section with the same card style as other stats -->
+    <div class="stats-container">
+      <div class="stats-card model-status-card">
+        <h3>Model Status</h3>
+        <div id="model-status" class="status-message">Checking model status...</div>
+        
+        <div class="dataset-info">
+          <p>Original Dataset: <span id="original-dataset-count">loading...</span></p>
+          <p>Feedback Data: <span id="feedback-dataset-count">loading...</span></p>
+          <button id="check-status-btn"><i class="fas fa-sync-alt"></i> Check Status</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tools-container">
+      <button id="refresh-btn" class="action-btn refresh-btn">
+        <i class="fas fa-sync-alt"></i> Refresh Data
+      </button>
+      <button id="retrain-btn" class="action-btn retrain-btn">
+        <i class="fas fa-cogs"></i> Retrain Model
+      </button>m
+    </div>
+    
+    <div class="reviews-container">
+      <h2>Items Requiring Expert Review</h2>
+      <div id="reviews-list" class="reviews-list">
+        <p class="loading-message">Loading reviews...</p>
+      </div>
+    </div>
+    
+    <div class="progress-container" id="progress-container" style="display: none;">
+      <div class="progress-overlay">
+        <div class="progress-content">
+          <h3 id="progress-title">Processing...</h3>
+          <div class="progress-spinner"></div>
+          <p id="progress-message">Please wait while we process your request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="/js/admin-review.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* responsiveness-fix.css - Include this AFTER your main styles.css */
+
+/* Fix viewport and overflow issues */
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Apply border-box to all elements */
+  *, *:before, *:after {
+    box-sizing: inherit;
+  }
+  
+  /* Ensure header stays within viewport */
+  .header {
+    width: 100%;
+    padding: 15px 5px; /* Added horizontal padding */
+    box-sizing: border-box;
+  }
+  
+  .header h1 {
+    font-size: 2.2rem; /* Slightly reduced for better compatibility */
+    max-width: 100%;
+    padding: 0 5px;
+    box-sizing: border-box;
+    word-wrap: break-word; /* Prevents text overflow */
+  }
+  
+  /* Ensure form container is responsive */
+  .form-container {
+    width: 90%;
+    max-width: 400px;
+    box-sizing: border-box;
+  }
+  
+  /* Ensure all inputs respect container width */
+  input, button, .btn, .google-btn {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Fix for Google login button */
+  .google-btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  
+  /* Fix for the footer */
+  .footer {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Better responsive scaling */
+  @media (max-width: 480px) {
+    .header h1 {
+      font-size: 1.8rem;
+    }
+    
+    .form-container {
+      width: 95%;
+      padding: 15px;
+      margin: 20px auto;
+    }
+  }
+  
+  /* Fix for extremely small screens */
+  @media (max-width: 320px) {
+    .header h1 {
+      font-size: 1.5rem;
+    }
+    
+    .form-container {
+      width: 98%;
+      padding: 10px;
+    }
+    
+    input, button {
+      padding: 8px;
+    }
+  }
+  
+  /* Fix for mobile viewport issues */
+  @media screen and (max-width: 768px) {
+    body {
+      -webkit-text-size-adjust: 100%;
+    }
+  }

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP - Fake News Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --danger-color: #e74c3c;
+            --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50, #1a2530);
+            color: var(--dark-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .otp-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .otp-container h2 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .otp-container p {
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .otp-input-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 30px 0;
+        }
+        
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            outline: none;
+            color: var(--dark-color);
+        }
+        
+        .otp-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background-color: white;
+        }
+        
+        .timer {
+            margin: 15px 0;
+            font-size: 15px;
+            color: #777;
+        }
+        
+        #countdown {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        #resend-btn {
+            background-color: transparent;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        #resend-btn:hover:not(:disabled) {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        #resend-btn:disabled {
+            color: #bbb;
+            cursor: not-allowed;
+        }
+        
+        #verify-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(52, 152, 219, 0.2);
+        }
+        
+        #verify-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(52, 152, 219, 0.2);
+        }
+        
+        #verify-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 15px;
+            display: none;
+            text-align: left;
+        }
+        
+        .success {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #27ae60;
+            border: 1px solid #2ecc71;
+        }
+        
+        .error {
+            background-color: rgba(231, 76, 60, 0.2);
+            color: #c0392b;
+            border: 1px solid #e74c3c;
+        }
+        
+        .info {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: #2980b9;
+            border: 1px solid #3498db;
+        }
+        
+        .loader {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            margin-left: -10px;
+            margin-top: -10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .email-highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .brand-icon {
+            font-size: 28px;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+        
+        @media (max-width: 576px) {
+            .otp-container {
+                padding: 25px 15px;
+            }
+            
+            .otp-input {
+                width: 40px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .otp-input-container {
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Fake News Detection System</h1>
+        </header>
+
+        <div class="otp-container">
+            <div class="brand">
+                <i class="fas fa-shield-alt brand-icon"></i>
+                <h2>Verify Your Email</h2>
+            </div>
+            <p>We've sent a 6-digit verification code to your email. Enter it below to verify your account.</p>
+            
+            <form id="otp-form">
+                <div class="otp-input-container">
+                    <input type="text" class="otp-input" maxlength="1" autofocus>
+                    <input type="text" class="otp-input" maxlength="1">
+                    <input type="text" class="otp-input" maxlength="1">
+                    <input type="text" class="otp-input" maxlength="1">
+                    <input type="text" class="otp-input" maxlength="1">
+                    <input type="text" class="otp-input" maxlength="1">
+                </div>
+                
+                <div class="timer">
+                    Code expires in <span id="countdown">10:00</span>
+                </div>
+                
+                <button type="button" id="resend-btn" disabled>Resend verification code</button>
+                
+                <button type="submit" id="verify-btn">
+                    <span>Verify OTP</span>
+                    <div id="loader" class="loader"></div>
+                </button>
+            </form>
+            
+            <div id="message-box" class="message-box"></div>
+        </div>
+    </div>
+
+    <script>
+        const apiUrl = "http://localhost:5000/api/auth";
+        
+        // Get email from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const email = urlParams.get('email');
+        
+        if (!email) {
+            window.location.href = '/login.html';
+        }
+        
+        // Set up OTP input logic
+        const inputs = document.querySelectorAll('.otp-input');
+        const form = document.getElementById('otp-form');
+        const messageBox = document.getElementById('message-box');
+        const resendBtn = document.getElementById('resend-btn');
+        const countdownEl = document.getElementById('countdown');
+        const verifyBtn = document.getElementById('verify-btn');
+        const loader = document.getElementById('loader');
+        
+        // Focus logic
+        inputs.forEach((input, index) => {
+            input.addEventListener('keyup', (e) => {
+                if (e.key >= '0' && e.key <= '9') {
+                    // Move to next input
+                    if (index < inputs.length - 1) {
+                        inputs[index + 1].focus();
+                    }
+                } else if (e.key === 'Backspace') {
+                    // Clear current field first, then move to previous when empty
+                    if (input.value === '' && index > 0) {
+                        inputs[index - 1].focus();
+                    } else {
+                        input.value = '';
+                    }
+                }
+            });
+            
+            // Handle paste event for the entire OTP
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasteData = e.clipboardData.getData('text').trim();
+                
+                // Check if pasted content is a 6-digit number
+                if (/^\d{6}$/.test(pasteData)) {
+                    // Fill all inputs with respective digits
+                    for (let i = 0; i < inputs.length; i++) {
+                        inputs[i].value = pasteData.charAt(i);
+                    }
+                    // Focus the last input
+                    inputs[inputs.length - 1].focus();
+                }
+            });
+        });
+        
+        // Countdown timer
+        let timeLeft = 10 * 60; // 10 minutes in seconds
+        
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            countdownEl.textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(countdownInterval);
+                countdownEl.textContent = '0:00';
+                resendBtn.disabled = false;
+            } else {
+                timeLeft--;
+            }
+        }
+        
+        let countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Enable resend after 60 seconds
+        setTimeout(() => {
+            resendBtn.disabled = false;
+        }, 60000);
+        
+        // Resend OTP
+        resendBtn.addEventListener('click', async () => {
+            try {
+                resendBtn.disabled = true;
+                
+                const response = await fetch(`${apiUrl}/resend-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                
+                const data = await response.json();
+                
+                messageBox.style.display = 'block';
+                messageBox.className = response.ok ? 'message-box success' : 'message-box error';
+                messageBox.textContent = data.message;
+                
+                if (response.ok) {
+                    // Reset timer
+                    timeLeft = 10 * 60;
+                    clearInterval(countdownInterval);
+                    countdownInterval = setInterval(updateCountdown, 1000);
+                    updateCountdown();
+                    
+                    // Disable resend button for 60 seconds
+                    setTimeout(() => {
+                        resendBtn.disabled = false;
+                    }, 60000);
+                } else {
+                    resendBtn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                messageBox.style.display = 'block';
+                messageBox.className = 'message-box error';
+                messageBox.textContent = 'An error occurred. Please try again.';
+                resendBtn.disabled = false;
+            }
+        });
+        
+        // Verify OTP
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Show loading
+            verifyBtn.querySelector('span').style.display = 'none';
+            loader.style.display = 'block';
+            
+            // Get OTP from inputs
+            let otp = '';
+            inputs.forEach(input => {
+                otp += input.value;
+            });
+            
+            if (otp.length !== 6) {
+                messageBox.style.display = 'block';
+                messageBox.className = 'message-box error';
+                messageBox.textContent = 'Please enter the complete 6-digit OTP.';
+                
+                // Hide loading
+                verifyBtn.querySelector('span').style.display = 'inline';
+                loader.style.display = 'none';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${apiUrl}/verify-otp`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, otp })
+                });
+                
+                const data = await response.json();
+                
+                // Hide loading
+                verifyBtn.querySelector('span').style.display = 'inline';
+                loader.style.display = 'none';
+                
+                if (response.ok) {
+                    messageBox.style.display = 'block';
+                    messageBox.className = 'message-box success';
+                    messageBox.textContent = data.message;
+                    
+                    // Save token to localStorage
+                    localStorage.setItem('token', data.token);
+                    
+                    // Redirect to dashboard after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = '/dashboard.html';
+                    }, 2000);
+                } else {
+                    messageBox.style.display = 'block';
+                    messageBox.className = 'message-box error';
+                    messageBox.textContent = data.message;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                messageBox.style.display = 'block';
+                messageBox.className = 'message-box error';
+                messageBox.textContent = 'An error occurred. Please try again.';
+                
+                // Hide loading
+                verifyBtn.querySelector('span').style.display = 'inline';
+                loader.style.display = 'none';
+            }
+        });
+        
+        // Add email to the page if available
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailElement = document.createElement('p');
+            emailElement.innerHTML = `Verification code sent to <span class="email-highlight">${email || 'your email'}</span>`;
+            const containerP = document.querySelector('.otp-container p');
+            containerP.parentNode.insertBefore(emailElement, containerP.nextSibling);
+        });
+    </script>
+</body>
+</html>

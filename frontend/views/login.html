@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fake News Detection System - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Initial page loader -->
+  <div class="loader-container" id="page-loader">
+    <div class="initial-loader"></div>
+  </div>
+
+  <header class="header">
+    <!-- Logo SVG will be linked here -->
+    <img src="/images/lngo.svg" alt="Fake News Detection Logo" class="logo">
+    <h1>Fake News Detection System</h1>
+  </header>
+  
+  <main>
+    <div class="form-container">
+      <h2>Login</h2>
+
+      <!-- Message Box for Errors -->
+      <div id="message-box" class="error" style="display: none;"></div>
+
+      <form id="login-form" action="/api/auth/login" method="POST">
+        <div class="input-group">
+          <label for="login-email">Email:</label>
+          <input type="email" id="login-email" name="email" placeholder="Enter your email" required>
+        </div>
+        
+        <div class="input-group">
+          <label for="login-password">Password:</label>
+          <div class="password-container">
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+            <span class="toggle-password" onclick="togglePassword()">👁️</span>
+          </div>
+        </div>
+        
+        <!-- Remember Me Checkbox -->
+        <div class="input-group">
+          <input type="checkbox" id="remember-me"> 
+          <label for="remember-me">Remember Me</label>
+        </div>
+
+        <button type="submit">
+          <span id="login-text">Login</span>
+          <span class="loader"></span>
+        </button>
+      </form>
+
+      <!-- Google Login Button -->
+      <div class="social-login">
+        <p class="or-text">Or login with:</p>
+        <a href="/api/auth/google" class="google-btn">Login with Google</a>
+      </div>
+
+      <p class="form-footer">
+        <a href="/signup">Don't have an account? Sign up here</a>
+      </p>
+    </div>
+  </main>
+  
+  <footer class="footer">
+    <p>&copy; 2025 Fake News Detection System</p>
+  </footer>
+  
+  <script>
+    // Remove page loader after content loaded
+    window.addEventListener('load', function() {
+      document.getElementById('page-loader').style.display = 'none';
+    });
+    
+    // Function to toggle password visibility
+    function togglePassword() {
+      const passwordField = document.getElementById("login-password");
+      const toggleIcon = document.querySelector(".toggle-password");
+      
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        toggleIcon.innerHTML = "🙈"; // Closed eye emoji when password is visible
+      } else {
+        passwordField.type = "password";
+        toggleIcon.innerHTML = "👁️"; // Open eye emoji when password is hidden
+      }
+    }
+  </script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

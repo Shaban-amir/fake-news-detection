@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detection Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/responsiveness-fix.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!-- Sidebar Toggle Button inside the sidebar -->
+        <div class="sidebar-header">
+            <h2>Modules</h2>
+            <button id="menuToggle" class="menu-toggle">☰</button>
+        </div>
+        <ul>
+            <li id="newsInputModule">News Input Module</li>
+            <li id="verificationEngine">Fake News Verification Engine</li>
+            <li id="feedbackSystem">Feedback System</li>
+            <li id="userDashboard">User Dashboard</li>
+            <li id="activeLearning">Active Learning</li>
+            <!-- Add inside the sidebar ul, only visible to admin users -->
+            <li id="adminReviewModule" class="admin-only" style="display: none;">
+                <a href="/admin-review.html">Expert Review</a>
+            </li>
+        </ul>
+        <div class="sidebar-buttons">
+            <button id="settingsBtn">⚙ Settings</button>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Fixed Menu Toggle (visible only when sidebar is closed) -->
+    <button id="fixedMenuToggle" class="fixed-menu-toggle">
+        <span class="toggle-icon">☰</span>
+    </button>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <!-- Animated Welcome Text -->
+            <h1 id="animated-text"></h1>
+        </header>
+
+        <!-- News Input Module Section -->
+        <section id="newsInputSection" class="content module-section">
+            <h2>News Input Module</h2>
+            <p>Enter a news article or URL to verify its authenticity.</p>
+            <textarea id="newsInput" placeholder="Paste news article or URL here..." rows="10"></textarea>
+            <button id="checkNewsBtn">Check News</button>
+            
+            <!-- Results Display -->
+            <div id="results" class="result-container">
+                <h3>Result:</h3>
+                <p id="resultText">No news checked yet.</p>
+            </div>
+            
+            <!-- Content Preview Section -->
+            <div id="contentPreviewSection" class="result-container" style="display: none;">
+                <h3>Content Preview:</h3>
+                <div id="contentPreview" class="content-preview"></div>
+                <a id="originalSourceLink" href="#" target="_blank" class="original-source-link" style="display: none;">View Original Source</a>
+            </div>
+        </section>
+
+        <!-- Verification Engine Section -->
+        <section id="verificationSection" class="content module-section hidden">
+            <h2>Fake News Verification Engine</h2>
+            <div class="verification-info">
+                <p>Our verification engine uses advanced machine learning algorithms to analyze news articles for signs of misinformation.</p>
+                <div class="verification-stats">
+                    <div class="stat-box">
+                        <h3>Your Verified Articles</h3>
+                        <p id="verifiedCount">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Detected Fake News</h3>
+                        <p id="fakeNewsCount">0</p>
+                    </div>
+                </div>
+                
+                <!-- Add pagination controls -->
+                <div class="pagination-controls">
+                    <button id="prevChecksPage" class="pagination-btn" disabled>Previous</button>
+                    <span id="checksPageInfo">Page 1</span>
+                    <button id="nextChecksPage" class="pagination-btn">Next</button>
+                </div>
+                
+                <div id="recentChecks">
+                    <h3>Recent Checks</h3>
+                    <ul id="recentChecksList">
+                        <li class="no-records">No recent verification history</li>
+                    </ul>
+                </div>
+                
+                <!-- Add a detail view section that appears when a recent check is clicked -->
+                <div id="checkDetailView" class="check-detail-view" style="display: none;">
+                    <div class="detail-header">
+                        <h3>Check Details</h3>
+                        <button id="closeDetailView" class="close-detail-btn">×</button>
+                    </div>
+                    <div class="detail-content">
+                        <h4 id="detailTitle">News Title</h4>
+                        <div class="detail-result-badge" id="detailResultBadge">Real</div>
+                        <div class="detail-timestamp" id="detailTimestamp">Date and Time</div>
+                        
+                        <div class="detail-text-content">
+                            <h5>Content</h5>
+                            <p id="detailContent">The content of the checked news will appear here.</p>
+                        </div>
+                        
+                        <div class="detail-analysis">
+                            <h5>Analysis Results</h5>
+                            <div id="detailAnalysis">Analysis details will appear here.</div>
+                        </div>
+                        
+                        <div class="detail-related-news">
+                            <h5>Related News Sources</h5>
+                            <ul id="detailRelatedNews">
+                                <li class="no-records">No related sources found</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback System Section -->
+        <section id="feedbackSection" class="content module-section hidden">
+            <h2>Feedback System</h2>
+            <p>Help us improve our fake news detection algorithm by providing feedback on our assessments.</p>
+            
+            <!-- No analysis message -->
+            <div id="noAnalysisMessage" class="no-analysis-message">
+                <p>Please analyze news content first before providing feedback.</p>
+                <button id="goToAnalysisBtn" onclick="document.getElementById('newsInputModule').click()">Go to News Input</button>
+            </div>
+            
+            <div id="feedbackOptions" class="feedback-form">
+                <h3>Was our assessment accurate?</h3>
+                <div class="feedback-buttons">
+                    <button id="accurateBtn" class="feedback-btn">Yes, Accurate</button>
+                    <button id="inaccurateBtn" class="feedback-btn">No, Inaccurate</button>
+                </div>
+                
+                <!-- Star rating system -->
+                <div id="starRating" class="star-rating-container" style="display: none;">
+                    <h3>How would you rate our detection?</h3>
+                    <div class="star-rating">
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                        <span class="star"><i class="fas fa-star"></i></span>
+                    </div>
+                    <button id="submitAccurateFeedbackBtn" style="display: none;">Submit Rating</button>
+                </div>
+                
+                <div id="feedbackDetail" class="hidden">
+                    <h3>Please provide more details:</h3>
+                    <textarea id="feedbackText" placeholder="Tell us why you think our assessment was incorrect..."></textarea>
+                    <button id="submitFeedbackBtn">Submit Feedback</button>
+                </div>
+            </div>
+            
+            <div id="feedbackSuccess" class="feedback-success hidden">
+                <p>Thank you for your feedback! It helps us improve our system.</p>
+            </div>
+        </section>
+
+        <!-- User Dashboard Section -->
+        <section id="dashboardSection" class="content module-section hidden">
+            <h2>User Dashboard</h2>
+            <div class="user-info">
+                <h3>Account Information</h3>
+                <p id="userName">User Name: <span>Loading...</span></p>
+                <p id="userEmail">Email: <span>Loading...</span></p>
+                <p id="dateJoined">Member Since: <span>Loading...</span></p>
+            </div>
+            
+            <div class="usage-stats">
+                <h3>Your Activity</h3>
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h4>Articles Verified</h4>
+                        <p id="totalVerified">0</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4>Feedback Provided</h4>
+                        <p id="totalFeedback">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Add just before closing main tag in dashboard.html -->
+        <section id="activeLearningSection" class="content module-section hidden">
+            <h2>Help Improve Our System</h2>
+            <p>Your input helps us make our fake news detection more accurate. Please review the content below and tell us if you think it's real or fake news.</p>
+            
+            <div class="active-learning-container">
+              <div id="active-learning-item" class="learning-item">
+                <p class="loading">Loading content for review...</p>
+              </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal (Hidden Initially) -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Settings</h2>
+            <div class="settings-options">
+                <div class="setting-option">
+                    <p>Dark Mode</p>
+                    <button id="darkModeToggle" class="settings-btn dark-toggle">
+                        <i class="fas fa-moon"></i> Toggle Theme
+                    </button>
+                </div>
+                <div class="setting-option">
+                    <p>Terms & Conditions</p>
+                    <button id="termsBtn" class="settings-btn terms-btn">
+                        <i class="fas fa-file-contract"></i> View Legal Terms
+                    </button>
+                </div>
+                <div class="setting-option">
+                    <p>About Us</p>
+                    <button id="aboutBtn" class="settings-btn about-btn">
+                        <i class="fas fa-info-circle"></i> About Our System
+                    </button>
+                </div>
+                <div class="setting-option danger-zone">
+                    <h3>Danger Zone</h3>
+                    <button id="deleteAccountBtn" class="settings-btn delete-btn">
+                        <i class="fas fa-trash-alt"></i> Delete My Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="terms-modal">
+        <div class="terms-content">
+            <span class="terms-close">&times;</span>
+            <h2 class="terms-title">Terms & Conditions</h2>
+            <div class="terms-body">
+                <p>Welcome to the Fake News Detection System. By using our services, you agree to the following terms and conditions:</p>
+                
+                <h3>1. Acceptance of Terms</h3>
+                <p>By accessing or using our fake news detection services, you agree to be bound by these Terms and Conditions.</p>
+                
+                <h3>2. Use of Service</h3>
+                <p>Our system is designed to help identify potentially misleading or false information but cannot guarantee 100% accuracy. Users should exercise independent judgment.</p>
+                
+                <h3>3. User Responsibilities</h3>
+                <p>Users agree to provide accurate information and not to use our system for any illegal or unauthorized purposes.</p>
+                
+                <h3>4. Privacy</h3>
+                <p>We respect your privacy and handle personal data in accordance with our Privacy Policy.</p>
+                
+                <h3>5. Limitation of Liability</h3>
+                <p>We are not liable for any damages arising from your use of our services. Our system is provided "as is" without warranties.</p>
+                
+                <h3>6. Changes to Terms</h3>
+                <p>We reserve the right to modify these terms at any time. Continued use of our service constitutes acceptance of updated terms.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Modal -->
+    <div id="aboutModal" class="about-modal">
+        <div class="about-content">
+            <span class="about-close">&times;</span>
+            <h2 class="about-title">About Us</h2>
+            <div class="about-body">
+                <h3>Our Mission</h3>
+                <p>The Fake News Detection System was developed to combat misinformation in our digital ecosystem. Our mission is to provide accessible tools that empower users to critically evaluate online content.</p>
+                
+                <h3>How It Works</h3>
+                <p>Our system uses advanced machine learning algorithms and natural language processing to analyze news content. We compare submitted articles with verified information sources and identify patterns common in misleading content.</p>
+                
+                <h3>Active Learning</h3>
+                <p>Your feedback helps us improve! When you provide verdicts on news content, our system learns and becomes more accurate over time.</p>
+                
+                <h3>Team</h3>
+                <p>We are a dedicated team of data scientists, engineers, and content specialists committed to fighting misinformation and promoting media literacy.</p>
+                
+                <h3>Contact Us</h3>
+                <p>For questions, feedback, or support, please contact us at our Email: "shabanamir876@gmail.com"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

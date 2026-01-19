@@ -1,0 +1,21 @@
+# Environment variables
+.env
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.ipynb_checkpoints/
+
+# ML / Data (CRITICAL)
+backend/data/
+backend/ml/model/*.pkl
+backend/ml/model/models/
+backend/ml/model/model_weights.pkl
+
+# System
+.DS_Store
+Thumbs.db

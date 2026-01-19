@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fake News Detection System - Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Initial page loader -->
+  <div class="loader-container" id="page-loader">
+    <div class="initial-loader"></div>
+  </div>
+
+  <header class="header">
+    <!-- Logo SVG will be linked here -->
+    <img src="/images/lngo.svg" alt="Fake News Detection Logo" class="logo">
+    <h1>Fake News Detection System</h1>
+  </header>
+  
+  <main>
+    <div class="form-container">
+      <h2>Create an Account</h2>
+
+      <!-- Message Box for Success/Error Notifications -->
+      <div id="message-box" style="display: none;"></div>
+
+      <form id="signup-form">
+        <div class="input-group">
+          <label for="signup-name">Name:</label>
+          <input type="text" id="signup-name" name="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-email">Email:</label>
+          <input type="email" id="signup-email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+          <label for="signup-password">Password:</label>
+          <div class="password-container">
+            <input type="password" id="signup-password" name="password" placeholder="Create a password" required>
+            <span class="toggle-password" onclick="togglePassword()">👁️</span>
+          </div>
+        </div>
+
+        <button type="submit">
+          <span id="signup-text">Sign Up</span>
+          <div id="loader" class="loader"></div>
+        </button>
+      </form>
+
+      <p class="form-footer">
+        <a href="/">Already have an account? Login here</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2025 Fake News Detection System</p>
+  </footer>
+
+  <script>
+    // Remove page loader after content loaded
+    window.addEventListener('load', function() {
+      document.getElementById('page-loader').style.display = 'none';
+    });
+    
+    // Function to toggle password visibility
+    function togglePassword() {
+      const passwordField = document.getElementById("signup-password");
+      const toggleIcon = document.querySelector(".toggle-password");
+      
+      if (passwordField.type === "password") {
+        passwordField.type = "text";
+        toggleIcon.innerHTML = "🙈"; // Closed eye emoji when password is visible
+      } else {
+        passwordField.type = "password";
+        toggleIcon.innerHTML = "👁️"; // Open eye emoji when password is hidden
+      }
+    }
+  </script>
+  <script src="/js/signup.js"></script>
+</body>
+</html>
